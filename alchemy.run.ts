@@ -1,23 +1,27 @@
 import alchemy from "alchemy";
-import { Vite } from "alchemy/cloudflare";
-import { Worker, WranglerJson } from "alchemy/cloudflare";
-import { D1Database } from "alchemy/cloudflare";
+import { D1Database, Vite, Worker, WranglerJson } from "alchemy/cloudflare";
 import { config } from "dotenv";
 
-config({ path: "./.env" });
-config({ path: "./apps/web/.env" });
-config({ path: "./apps/server/.env" });
+const stage = process.env.ALCHEMY_STAGE || "dev";
 
-const app = await alchemy("canary-bts-test");
+config({ path: `./.env.${stage}` });
+config({ path: `./apps/web/.env.${stage}` });
+config({ path: `./apps/server/.env.${stage}` });
+
+const app = await alchemy("alchemy-bts-test", {
+	stage,
+});
 
 const db = await D1Database("database", {
-	name: `${app.name}-${app.stage}-db`,
+	name: `${app.name}-${stage}-db`,
 	migrationsDir: "apps/server/src/db/migrations",
+	adopt: true,
+	readReplication: { mode: "auto" },
 });
 
 export const web = await Vite("web", {
 	cwd: "apps/web",
-	name: `${app.name}-${app.stage}-web`,
+	name: `${app.name}-${stage}-web`,
 	assets: "dist",
 	bindings: {
 		VITE_SERVER_URL: process.env.VITE_SERVER_URL || "",
@@ -29,13 +33,13 @@ export const web = await Vite("web", {
 
 export const server = await Worker("server", {
 	cwd: "apps/server",
-	name: `${app.name}-${app.stage}`,
+	name: `${app.name}-${stage}-server`,
 	entrypoint: "src/index.ts",
 	compatibility: "node",
 	bindings: {
 		DB: db,
 		CORS_ORIGIN: process.env.CORS_ORIGIN || "",
-		BETTER_AUTH_SECRET: alchemy.secret(process.env.BETTER_AUTH_SECRET),
+		BETTER_AUTH_SECRET: alchemy.secret(process.env.BETTER_AUTH_SECRET || ""),
 		BETTER_AUTH_URL: process.env.BETTER_AUTH_URL || "",
 	},
 	dev: {
@@ -43,11 +47,16 @@ export const server = await Worker("server", {
 	},
 });
 
-await WranglerJson("wrangler", {
+await WranglerJson("wrangler-server", {
 	worker: server,
 });
 
-console.log(`Web    -> ${web.url}`);
-console.log(`Server -> ${server.url}`);
+await WranglerJson("wrangler-web", {
+	worker: web,
+});
+
+console.log("\nDeployed via Alchemy:");
+console.log(`  Web    -> ${web.url}`);
+console.log(`  Server -> ${server.url}`);
 
 await app.finalize();

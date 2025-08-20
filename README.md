@@ -1,4 +1,4 @@
-# canary-bts-test
+# alchemy-bts-test
 
 This project was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines React, TanStack Router, Hono, TRPC, and more.
 
@@ -18,6 +18,44 @@ This project was created with [Better-T-Stack](https://github.com/AmanVarshney01
 - **Biome** - Linting and formatting
 
 ## Getting Started
+
+## Environment Setup
+
+This project uses Alchemy for deployment with stage-specific environment configurations. After cloning the repository, you need to set up environment files for different deployment stages.
+
+### Creating Environment Files
+
+1. **Development Environment**: Copy all `.env.example` files to `.env.dev`
+   ```bash
+   cp .env.example .env.dev
+   cp apps/web/.env.example apps/web/.env.dev
+   cp apps/server/.env.example apps/server/.env.dev
+   ```
+
+2. **Production Environment**: Copy all `.env.example` files to `.env.prod`
+   ```bash
+   cp .env.example .env.prod
+   cp apps/web/.env.example apps/web/.env.prod
+   cp apps/server/.env.example apps/server/.env.prod
+   ```
+
+3. **Fill in the environment variables** in each file according to your deployment stage requirements.
+
+### Environment Stages
+
+The `alchemy.run.ts` configuration automatically loads the appropriate environment file based on the `ALCHEMY_STAGE` environment variable:
+
+- **Development** (default): Uses `.env.dev` files
+- **Production**: Uses `.env.prod` files when `ALCHEMY_STAGE=prod`
+
+To deploy to a specific stage:
+```bash
+# Deploy to development (default)
+bun run deploy
+
+# Deploy to production
+ALCHEMY_STAGE=prod bun run deploy
+```
 
 First, install the dependencies:
 
@@ -53,7 +91,7 @@ The API is running at [http://localhost:3000](http://localhost:3000).
 ## Project Structure
 
 ```
-canary-bts-test/
+alchemy-bts-test/
 ├── apps/
 │   ├── web/         # Frontend application (React + TanStack Router)
 │   └── server/      # Backend API (Hono, TRPC)

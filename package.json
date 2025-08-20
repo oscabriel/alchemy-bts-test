@@ -1,5 +1,5 @@
 {
-	"name": "canary-bts-test",
+	"name": "alchemy-bts-test",
 	"private": true,
 	"workspaces": [
 		"apps/*",
@@ -8,10 +8,10 @@
 	"scripts": {
 		"check": "biome check --write .",
 		"ruler:apply": "bunx @intellectronica/ruler@latest apply --local-only",
-		"deploy": "alchemy deploy",
-		"destroy": "alchemy destroy",
-		"alchemy:dev": "alchemy dev",
-		"dev": "turbo dev",
+		"deploy": "ALCHEMY_STAGE=prod alchemy deploy",
+		"destroy": "ALCHEMY_STAGE=prod alchemy destroy",
+		"dev": "ALCHEMY_STAGE=dev alchemy dev",
+		"dev:vite": "turbo dev",
 		"build": "turbo build",
 		"check-types": "turbo check-types",
 		"dev:native": "turbo -F native dev",
@@ -24,10 +24,10 @@
 	},
 	"dependencies": {},
 	"devDependencies": {
-		"turbo": "^2.5.4",
 		"@biomejs/biome": "^2.2.0",
-		"alchemy": "^0.62.1",
-		"dotenv": "^17.2.1"
+		"alchemy": "^0.62.3",
+		"dotenv": "^17.2.1",
+		"turbo": "^2.5.6"
 	},
 	"packageManager": "bun@1.2.20"
 }

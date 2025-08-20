@@ -1,6 +1,6 @@
 # Better-T-Stack Project Rules
 
-This is a canary-bts-test project created with Better-T-Stack CLI.
+This is a alchemy-bts-test project created with Better-T-Stack CLI.
 
 ## Project Structure
 

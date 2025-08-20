@@ -1,7 +1,10 @@
 node_modules
 .turbo
 .alchemy
+# Environment files
 .env
+.env.dev
+.env.prod
 
 # START Ruler Generated Files
 *.bak

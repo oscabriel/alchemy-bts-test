@@ -29,7 +29,8 @@
 .alchemy
 
 # Environment & local files
-.env*
+.env.dev
+.env.prod
 !.env.example
 .DS_Store
 *.pem
@@ -54,7 +55,8 @@ next-env.d.ts
 # Other
 dev-dist
 
+# wrangler
 .wrangler
-.dev.vars*
+wrangler.jsonc
 
 .open-next

@@ -27,8 +27,8 @@ node_modules/
 .pnp.*
 
 # env
-.env*
-.env.production
+.env.dev
+.env.prod
 !.env.example
 .dev.vars
 
@@ -51,3 +51,6 @@ lerna-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# wrangler
+wrangler.jsonc
